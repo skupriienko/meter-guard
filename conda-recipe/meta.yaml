@@ -1,0 +1,45 @@
+{% set name = "meter-guard" %}
+{% set version = "1.0.0" %}
+
+package:
+  name: {{ name|lower }}
+  version: {{ version }}
+
+source:
+  path: ..
+
+build:
+  noarch: python
+  number: 0
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  entry_points:
+    - meter-guard = meter_guard.cli:main
+    - meter-lint = meter_guard.cli:main
+
+requirements:
+  host:
+    - python >=3.10
+    - pip
+    - setuptools >=61.0
+    - wheel
+  run:
+    - python >=3.10
+
+test:
+  imports:
+    - meter_guard
+  commands:
+    - pip check
+    - meter-guard --help
+    - meter-guard benchmark --samples 100 --json
+
+about:
+  home: https://github.com/skupriienko/meter-guard
+  summary: Deterministic Stripe Billing Meter Dahlia 15-Digit Decimal Quantizer, AST Linter & Webhook Parity Guard
+  license: Apache-2.0
+  license_file: LICENSE
+  dev_url: https://github.com/skupriienko/meter-guard
+
+extra:
+  recipe-maintainers:
+    - skupriienko

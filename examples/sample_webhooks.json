@@ -1,0 +1,7 @@
+[
+  {
+    "identifier": "example_id_001",
+    "event_name": "api.tokens",
+    "value": "0.3"
+  }
+]

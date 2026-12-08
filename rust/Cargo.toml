@@ -1,0 +1,15 @@
+[package]
+name = "meter-guard-rs"
+version = "1.0.1"
+edition = "2021"
+authors = ["Serhii Kupriienko <61395455+skupriienko@users.noreply.github.com>"]
+license = "Apache-2.0"
+description = "Zero-dependency Rust Stripe Dahlia 15-significant-digit decimal normalizer and SplitMix64 idempotency deduplicator"
+
+[lib]
+name = "meter_guard_rs"
+path = "src/lib.rs"
+
+[[bin]]
+name = "meter-guard-rs"
+path = "src/main.rs"

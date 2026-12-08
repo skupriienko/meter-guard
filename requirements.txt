@@ -1,0 +1,1 @@
+# Core CLI, quantizer, linter, and SQLite WAL outbox have zero mandatory external dependencies.

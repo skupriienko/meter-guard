@@ -1,0 +1,11 @@
+include LICENSE
+include LICENSE-COMMERCIAL.md
+include README.md
+include CHANGELOG.md
+include pyproject.toml
+include requirements.txt
+include requirements-dev.txt
+recursive-include docs *.md
+recursive-include examples *.py *.json *.yaml *.ts *.go
+recursive-include rust Cargo.toml src/*.rs
+recursive-include src *.py py.typed
