@@ -41,4 +41,4 @@ __all__ = [
     "quantize_dahlia_decimal",
     "verify_offline_license_token",
 ]
-__version__ = "1.0.1"
+__version__ = "1.0.2"

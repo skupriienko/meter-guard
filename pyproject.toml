@@ -1,10 +1,10 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=75.0.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "meter-guard"
-version = "1.0.1"
+version = "1.0.2"
 description = "Stop losing billable Stripe usage to 15-digit Dahlia rejections, float tails, and silent webhook drops — deterministic Decimal quantizer, polyglot AST linter, and SQLite WAL parity guard."
 readme = "README.md"
 authors = [
@@ -52,8 +52,8 @@ dev = [
   "httpx>=0.27.0",
   "pytest>=8.0.0",
   "pytest-cov>=5.0.0",
-  "ruff>=0.4.0",
-  "mypy>=1.10.0",
+  "ruff>=0.11.0",
+  "mypy>=1.14.0",
   "build>=1.2.0"
 ]
 

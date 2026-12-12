@@ -13,3 +13,10 @@ rust/target/
 *.db-wal
 *.db-shm
 .env
+
+*$py.class
+.mutmut-cache
+mutants/
+target/
+.venv/
+venv/
