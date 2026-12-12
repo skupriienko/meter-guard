@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.10", "3.11", "3.12", "3.13"]
+        python-version: ["3.11", "3.12", "3.13"]
 
     steps:
       - uses: actions/checkout@v4
@@ -25,14 +25,15 @@ jobs:
       - name: Set up Rust toolchain
         uses: dtolnay/rust-toolchain@stable
 
-      - name: Test Pure Safe Rust core
-        run: cargo test --manifest-path rust/Cargo.toml
+      - name: Build and test Pure Safe Rust core
+        run: |
+          cargo build --release --manifest-path rust/Cargo.toml
+          cargo test --manifest-path rust/Cargo.toml
 
       - name: Install package and dev dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install -e ".[dev]" hypothesis || python -m pip install -e . pytest ruff mypy build hypothesis
-          if [ "${{{{ matrix.python-version }}}}" = "3.10" ]; then python -m pip install tomli; fi
+          python -m pip install -e ".[dev]" pytest ruff mypy build hypothesis || python -m pip install -e . pytest ruff mypy build hypothesis
 
       - name: Lint and type check
         run: |
