@@ -130,9 +130,7 @@ class _ControlPlaneService:
     def verify_pro_license(self, license_token: str | None) -> None:
         if not self.enforced:
             return
-        if not license_token or not self.vault.verify_license_token(
-            license_token, signing_secret=self.signing_secret
-        ):
+        if not license_token or not self.vault.verify_license_token(license_token, signing_secret=self.signing_secret):
             raise HTTPException(
                 status_code=402,
                 detail=(

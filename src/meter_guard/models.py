@@ -67,11 +67,7 @@ class LintReport:
 
     @property
     def high_or_critical_count(self) -> int:
-        return sum(
-            1
-            for f in self.findings
-            if f.severity in (Severity.HIGH, Severity.CRITICAL)
-        )
+        return sum(1 for f in self.findings if f.severity in (Severity.HIGH, Severity.CRITICAL))
 
     def to_dict(self) -> dict[str, Any]:
         return {

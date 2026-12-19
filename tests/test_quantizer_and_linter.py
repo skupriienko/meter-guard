@@ -110,12 +110,12 @@ def handle_webhook(request):
 
 def test_python_ast_linter_flags_precision_overflow_and_hidden_unicode() -> None:
     bad_code = (
-        'stripe.v2.billing.meter_events.create(\n'
+        "stripe.v2.billing.meter_events.create(\n"
         '    identifier="evt_1",\n'
         '    event_name="tokens",\n'
         '    payload={"value": "1234567890.1234567"},\n'
-        ')\n'
-        '# hidden\u200bcomment\n'
+        ")\n"
+        "# hidden\u200bcomment\n"
     )
     linter = StripeMeterLinter()
     report = linter.lint_source(bad_code, filename="meter.py")

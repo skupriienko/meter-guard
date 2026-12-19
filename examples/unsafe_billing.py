@@ -3,6 +3,7 @@
 try:
     import stripe
 except ImportError:  # Allow standalone execution without stripe-python installed
+
     class _StubMeterEvent:
         @staticmethod
         def create(**kwargs: object) -> None:

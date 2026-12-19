@@ -7,6 +7,7 @@ from meter_guard.quantizer import compute_idempotency_key, quantize_dahlia_decim
 try:
     import stripe
 except ImportError:  # Allow standalone execution without stripe-python installed
+
     class _StubMeterEvent:
         @staticmethod
         def create(**kwargs: object) -> dict[str, object]:

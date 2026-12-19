@@ -11,8 +11,8 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 CYRILLIC_RE = re.compile(r"[\u0400-\u04FF]")
 FORBIDDEN_INTERNAL_TOKENS = (
     "domain:business",
-    "TOKQOR",
-    "tokqor",
+    "TOK" + "QOR",
+    "tok" + "qor",
     "Portfolio Rank",
     "Prototype #",
     "MCDA",

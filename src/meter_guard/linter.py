@@ -177,17 +177,17 @@ class _PythonMeterVisitor(ast.NodeVisitor):
                 and isinstance(val_node.value, str)
                 and _count_significant_digits(val_node.value) > 15
             ):
-                    self.findings.append(
-                        LintFinding(
-                            rule_id="SMG-PRECISION-OVERFLOW",
-                            severity=Severity.HIGH,
-                            filename=self.filename,
-                            line=val_node.lineno,
-                            symbol=call_name,
-                            message="Meter 'value' exceeds Stripe Dahlia 15-significant-digit limit.",
-                            suggestion="Quantize value to <= 15 significant digits with ROUND_HALF_UP.",
-                        )
+                self.findings.append(
+                    LintFinding(
+                        rule_id="SMG-PRECISION-OVERFLOW",
+                        severity=Severity.HIGH,
+                        filename=self.filename,
+                        line=val_node.lineno,
+                        symbol=call_name,
+                        message="Meter 'value' exceeds Stripe Dahlia 15-significant-digit limit.",
+                        suggestion="Quantize value to <= 15 significant digits with ROUND_HALF_UP.",
                     )
+                )
 
 
 class StripeMeterLinter:

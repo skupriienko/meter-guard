@@ -83,20 +83,29 @@ def test_api_dual_mode_licensing_mor_webhook_and_revocation(tmp_path: Path) -> N
     assert free_quant.json()["quantized_value"] == "0.3"
 
     # Pro endpoints return HTTP 402 without license
-    assert client.post(
-        "/v1/lint/code",
-        json={"code": 'x = 1', "filename": "a.py", "include_sarif": True},
-    ).status_code == 402
-    assert client.post(
-        "/v1/meters/outbox",
-        json={"tenant_id": "t1", "event_name": "tokens", "event_ref": "r1", "raw_value": "1.5"},
-    ).status_code == 402
+    assert (
+        client.post(
+            "/v1/lint/code",
+            json={"code": "x = 1", "filename": "a.py", "include_sarif": True},
+        ).status_code
+        == 402
+    )
+    assert (
+        client.post(
+            "/v1/meters/outbox",
+            json={"tenant_id": "t1", "event_name": "tokens", "event_ref": "r1", "raw_value": "1.5"},
+        ).status_code
+        == 402
+    )
     assert client.post("/v1/reconcile/parity", json={}).status_code == 402
     assert client.get("/v1/telemetry/summary").status_code == 402
-    assert client.post(
-        "/mcp",
-        json={"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "stripe_lint_code"}},
-    ).status_code == 402
+    assert (
+        client.post(
+            "/mcp",
+            json={"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "stripe_lint_code"}},
+        ).status_code
+        == 402
+    )
 
     # MCP tools/list is free
     mcp_list = client.post("/mcp", json={"jsonrpc": "2.0", "id": 1, "method": "tools/list"})
@@ -104,13 +113,15 @@ def test_api_dual_mode_licensing_mor_webhook_and_revocation(tmp_path: Path) -> N
     assert len(mcp_list.json()["result"]["tools"]) >= 2
 
     # MoR Webhook HMAC verification
-    body = json.dumps({
-        "event_id": "evt_mor_001",
-        "event_type": "subscription.activated",
-        "customer_email": "billing@acme.io",
-        "plan_tier": "enterprise-199",
-        "amount_cents": 19900,
-    }).encode()
+    body = json.dumps(
+        {
+            "event_id": "evt_mor_001",
+            "event_type": "subscription.activated",
+            "customer_email": "billing@acme.io",
+            "plan_tier": "enterprise-199",
+            "amount_cents": 19900,
+        }
+    ).encode()
     assert client.post("/v1/webhooks/mor", content=body).status_code == 401
     assert client.post("/v1/webhooks/mor", content=body, headers={"X-MoR-Signature": "bad"}).status_code == 403
 
@@ -153,12 +164,14 @@ def test_api_dual_mode_licensing_mor_webhook_and_revocation(tmp_path: Path) -> N
     assert summary_resp.json()["worm_chain_valid"] is True
 
     # Paddle-Signature format + revocation
-    cancel_body = json.dumps({
-        "event_id": "evt_mor_cancel_001",
-        "event_type": "subscription.canceled",
-        "customer_email": "billing@acme.io",
-        "api_token": token,
-    }).encode()
+    cancel_body = json.dumps(
+        {
+            "event_id": "evt_mor_cancel_001",
+            "event_type": "subscription.canceled",
+            "customer_email": "billing@acme.io",
+            "api_token": token,
+        }
+    ).encode()
     ts = "1732700000"
     h1 = _sign_hmac(webhook_secret, f"{ts}:".encode() + cancel_body)
     cancel_resp = client.post(

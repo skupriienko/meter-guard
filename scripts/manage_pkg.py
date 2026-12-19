@@ -23,7 +23,7 @@ def _discover_pkg_dir() -> str:
 
 def _run(cmd: list[str]) -> int:
     print(f"+ {' '.join(cmd)}")
-    proc = subprocess.run(cmd, cwd=str(ROOT), check=False)  # nosec B603
+    proc = subprocess.run(cmd, cwd=str(ROOT), check=False)  # nosec B603  # noqa: S603
     return proc.returncode
 
 
